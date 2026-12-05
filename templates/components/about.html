@@ -1,0 +1,66 @@
+{% load static %}
+<section id="about" class="about-section section-anchor" aria-labelledby="about-heading">
+    <div class="editorial-container about-split-layout">
+        <!-- Left Side: Editorial Visual Composition -->
+        <div class="about-visual-column" data-reveal="up">
+            <div class="about-composition-frame">
+                <figure class="about-primary-photo">
+                    <img
+                        src="{% static 'images/chess-minimal-pieces.jpg' %}"
+                        alt="Minimalist monochrome chess pieces representing strategic clarity"
+                        loading="lazy"
+                        width="640"
+                        height="760"
+                    >
+                </figure>
+
+                <figure class="about-inset-portrait" data-parallax="-0.03">
+                    <img
+                        src="{% static 'images/melba-portrait.jpg' %}"
+                        alt="Melba Agustin editorial portrait detail"
+                        loading="lazy"
+                        width="320"
+                        height="380"
+                    >
+                </figure>
+
+                <div class="about-pink-plaque">
+                    <span class="plaque-kicker">SIGNATURE PALETTE</span>
+                    <p class="plaque-copy">Where disciplined strategy meets unapologetic pink elegance.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side: Editorial Positioning & Student Narrative -->
+        <div class="about-text-column" data-reveal="up">
+            <div class="section-header-minimal">
+                <span class="section-index">02 / ABOUT ME</span>
+                <h2 id="about-heading" class="section-display-heading">
+                    A Thoughtful Student Driven by <span class="italic-serif">Strategy</span> &amp; Discovery
+                </h2>
+            </div>
+
+            <div class="about-editorial-prose">
+                <p>
+                    As a dedicated student, <strong>Melba Agustin</strong> approaches learning the way a seasoned player approaches the chessboard—with quiet observation, genuine curiosity, and an appreciation for the patterns that connect ideas together.
+                </p>
+                <p>
+                    Drawn equally to analytical reasoning and expressive aesthetics, she finds inspiration in her favorite color, <strong>pink</strong>, pairing warmth and individuality with composed, deliberate thinking. Whether studying new concepts or analyzing positions across the board, Melba embraces every unfamiliar challenge as an invitation to grow.
+                </p>
+            </div>
+
+            <!-- Editorial Ledger Rows (No Repetitive Card Grids) -->
+            <div class="about-ledger" role="list">
+                {% for pillar in about_pillars %}
+                <article class="ledger-item" role="listitem">
+                    <span class="ledger-numeral" aria-hidden="true">{{ pillar.numeral }}.</span>
+                    <div class="ledger-body">
+                        <h3 class="ledger-title">{{ pillar.title }}</h3>
+                        <p class="ledger-text">{{ pillar.text }}</p>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>

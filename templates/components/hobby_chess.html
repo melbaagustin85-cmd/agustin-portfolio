@@ -1,0 +1,110 @@
+{% load static %}
+<section id="hobbies" class="hobby-section section-anchor" aria-labelledby="hobby-heading">
+    <!-- Subtle Architectural Chessboard Background Motif -->
+    <div class="hobby-chessboard-pattern" aria-hidden="true"></div>
+
+    <div class="editorial-container">
+        <!-- Asymmetric Section Masthead -->
+        <div class="hobby-masthead" data-reveal="up">
+            <div class="hobby-masthead-left">
+                <span class="section-index section-index-dark">03 / HOBBIES &amp; DISCIPLINE</span>
+                <h2 id="hobby-heading" class="hobby-display-title">MY FAVORITE HOBBY</h2>
+            </div>
+            <div class="hobby-masthead-right">
+                <span class="hobby-feature-badge">PRIMARY PASSION · CHESS</span>
+                <p class="hobby-core-description">
+                    {{ owner.hobby_description }}
+                </p>
+            </div>
+        </div>
+
+        <!-- Editorial Photography & Interactive Strategy Showcase -->
+        <div class="hobby-editorial-stage">
+            <!-- Left: Dramatic Monochrome & Warm Wood Chess Photography Composition -->
+            <div class="hobby-gallery-showcase" data-reveal="up">
+                <figure class="hobby-main-photo interactive-photo-frame">
+                    <img
+                        src="{% static 'images/chess-queen-focus.jpg' %}"
+                        alt="High-contrast black and white chess knights facing each other on the board"
+                        loading="lazy"
+                        width="820"
+                        height="520"
+                    >
+                    <figcaption class="photo-editorial-overlay">
+                        <span class="overlay-tag">64 SQUARES · INFINITE POSSIBILITIES</span>
+                        <span class="overlay-coord">♛ FOCUS · ♞ STRATEGY · ♚ PATIENCE</span>
+                    </figcaption>
+                </figure>
+
+                <div class="hobby-secondary-row">
+                    <figure class="hobby-sub-photo interactive-photo-frame">
+                        <img
+                            src="{% static 'images/chess-hero-board.jpg' %}"
+                            alt="Classic chessboard study highlighting forward pawn structure and patience"
+                            loading="lazy"
+                            width="520"
+                            height="340"
+                        >
+                    </figure>
+
+                    <!-- Custom Vector Chess-Piece Illustration Callout -->
+                    <div class="hobby-vector-study">
+                        <svg class="chess-illustration-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <!-- Minimalist Editorial Knight & Queen Line Art -->
+                            <rect x="8" y="8" width="104" height="104" stroke="#FF4F91" stroke-width="1" stroke-dasharray="3 3"/>
+                            <path d="M36 92H84M40 84H80L74 56C74 44 66 34 52 28L56 20L44 24C36 28 32 38 34 48L46 44C46 54 40 64 40 84Z" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="50" cy="36" r="2.5" fill="#FF4F91"/>
+                            <path d="M32 98H88" stroke="#FF4F91" stroke-width="2.5"/>
+                        </svg>
+                        <p class="vector-study-caption">
+                            Every game is an exercise in foresight—transforming quiet concentration into purposeful motion.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Interactive Chessboard & Three Pillars Explorer -->
+            <div class="hobby-interactive-panel" data-reveal="up">
+                <div class="interactive-board-header">
+                    <span class="board-eyebrow">INTERACTIVE STRATEGY STUDY</span>
+                    <h3 class="board-title">Select a Piece to Explore Its Lesson</h3>
+                </div>
+
+                <!-- Piece Selector Tabs -->
+                <div class="chess-piece-tabs" role="tablist" aria-label="Chess qualities">
+                    <button type="button" class="piece-tab is-active" role="tab" aria-selected="true" data-piece="queen">
+                        <span class="tab-glyph" aria-hidden="true">♛</span>
+                        <span class="tab-label">Focus</span>
+                    </button>
+                    <button type="button" class="piece-tab" role="tab" aria-selected="false" data-piece="knight">
+                        <span class="tab-glyph" aria-hidden="true">♞</span>
+                        <span class="tab-label">Strategy</span>
+                    </button>
+                    <button type="button" class="piece-tab" role="tab" aria-selected="false" data-piece="king">
+                        <span class="tab-glyph" aria-hidden="true">♚</span>
+                        <span class="tab-label">Patience</span>
+                    </button>
+                </div>
+
+                <!-- Interactive 5x5 Pink & Black Mini Strategy Board -->
+                <div class="mini-chessboard-wrap">
+                    <div class="mini-chessboard" id="interactiveChessboard" role="grid" aria-label="Interactive chess movement visualizer">
+                        <!-- Populated & enhanced via Vanilla JS with accessible fallback -->
+                    </div>
+                    <p class="board-hint" id="boardHintText">Click another highlighted square to reposition the piece.</p>
+                </div>
+
+                <!-- Dynamic Lesson Readout -->
+                <div class="piece-insight-box" id="pieceInsightBox" aria-live="polite">
+                    <div class="insight-meta">
+                        <span class="insight-piece-name" id="insightPieceName">♛ THE QUEEN — FOCUS</span>
+                        <span class="insight-notation" id="insightNotation">Qd1 → h5</span>
+                    </div>
+                    <p class="insight-description" id="insightDescription">
+                        Sustained, undivided attention across all sixty-four squares—blocking out noise to see what truly matters.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

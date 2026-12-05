@@ -1,0 +1,50 @@
+<section id="owner-info" class="owner-info-section" aria-labelledby="owner-info-heading">
+    <div class="editorial-container">
+        <div class="owner-dossier-layout" data-reveal="up">
+            <!-- Left Heading Block -->
+            <div class="owner-dossier-intro">
+                <span class="section-index">04 / PERSONAL DOSSIER</span>
+                <h2 id="owner-info-heading" class="section-display-heading">
+                    Owner <span class="italic-serif">Information</span>
+                </h2>
+                <p class="dossier-subcopy">
+                    Essential personal details presented with editorial clarity—distilling identity, focus, and direct contact into a clean monochrome and pink index.
+                </p>
+                <div class="dossier-decorative-stamp" aria-hidden="true">
+                    <span class="stamp-symbol">♛</span>
+                    <span class="stamp-label">MELBA AGUSTIN · EDITION I</span>
+                </div>
+            </div>
+
+            <!-- Right Black-and-White Information Specification List with Pink Labels -->
+            <dl class="owner-spec-list">
+                {% for item in owner_details %}
+                <div class="spec-row">
+                    <dt class="spec-term">
+                        <span class="spec-coord" aria-hidden="true">{{ item.coord }}</span>
+                        <span class="spec-pink-label">{{ item.label }}</span>
+                    </dt>
+                    <dd class="spec-value">
+                        {% if item.is_phone %}
+                            <a href="tel:{{ item.value }}" class="spec-phone-link">{{ item.value }}</a>
+                            <button
+                                type="button"
+                                class="copy-number-btn"
+                                data-copy="{{ item.value }}"
+                                aria-label="Copy contact number {{ item.value }}"
+                            >
+                                Copy
+                            </button>
+                        {% elif item.label == "Favorite Color" %}
+                            <span class="color-swatch-inline" aria-hidden="true"></span>
+                            <span>{{ item.value }}</span>
+                        {% else %}
+                            <span>{{ item.value }}</span>
+                        {% endif %}
+                    </dd>
+                </div>
+                {% endfor %}
+            </dl>
+        </div>
+    </div>
+</section>

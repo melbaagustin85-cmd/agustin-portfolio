@@ -1,0 +1,121 @@
+<section id="contact" class="contact-section section-anchor" aria-labelledby="contact-heading">
+    <div class="editorial-container contact-asymmetric-layout">
+        <!-- Left Column: Direct Owner Contact Details -->
+        <div class="contact-editorial-info" data-reveal="up">
+            <span class="section-index">06 / GET IN TOUCH</span>
+            <h2 id="contact-heading" class="contact-display-heading">LET’S CONNECT!</h2>
+            <p class="contact-lead">
+                Whether you’d like to share a thoughtful conversation, talk chess strategy, or send a note regarding Melba’s portfolio, leave a message using the form or reach out directly.
+            </p>
+
+            <div class="contact-direct-ledger">
+                <div class="direct-row">
+                    <span class="direct-label">NAME</span>
+                    <span class="direct-value">{{ owner.name }}</span>
+                </div>
+                <div class="direct-row">
+                    <span class="direct-label">CONTACT NUMBER</span>
+                    <div class="direct-phone-group">
+                        <a href="tel:{{ owner.contact_number }}" class="direct-value direct-phone">{{ owner.contact_number }}</a>
+                        <button
+                            type="button"
+                            class="copy-number-btn"
+                            data-copy="{{ owner.contact_number }}"
+                            aria-label="Copy Melba Agustin's contact number"
+                        >
+                            Copy
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subtle Chess Closing Motif -->
+            <div class="contact-chess-signoff" aria-hidden="true">
+                <span class="signoff-glyph">♛</span>
+                <span class="signoff-text">YOUR MOVE · SEND AN INQUIRY</span>
+            </div>
+        </div>
+
+        <!-- Right Column: Functional Django + SQLite Validated Contact Form -->
+        <div class="contact-form-wrapper" data-reveal="up">
+            {% if messages %}
+                <div class="django-messages" role="status" aria-live="polite">
+                    {% for message in messages %}
+                        <div class="editorial-alert {% if message.tags %}alert-{{ message.tags }}{% endif %}">
+                            <span class="alert-mark" aria-hidden="true">♛</span>
+                            <p>{{ message }}</p>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <!-- Dynamic AJAX Feedback Banner -->
+            <div id="formFeedbackBanner" class="editorial-alert" role="status" aria-live="polite" hidden>
+                <span class="alert-mark" aria-hidden="true">♛</span>
+                <p id="formFeedbackText"></p>
+            </div>
+
+            <form
+                id="contactForm"
+                method="post"
+                action="{% url 'portfolio:contact_submit' %}"
+                class="editorial-form"
+                novalidate
+            >
+                {% csrf_token %}
+
+                <div class="form-row-two">
+                    <div class="form-field-group {% if form.full_name.errors %}has-error{% endif %}">
+                        <label for="{{ form.full_name.id_for_label }}" class="editorial-label">
+                            Full Name <span class="req-star" aria-hidden="true">*</span>
+                        </label>
+                        {{ form.full_name }}
+                        <p class="field-error" id="error-full_name" role="alert">
+                            {% if form.full_name.errors %}{{ form.full_name.errors.0 }}{% endif %}
+                        </p>
+                    </div>
+
+                    <div class="form-field-group {% if form.email.errors %}has-error{% endif %}">
+                        <label for="{{ form.email.id_for_label }}" class="editorial-label">
+                            Email Address <span class="req-star" aria-hidden="true">*</span>
+                        </label>
+                        {{ form.email }}
+                        <p class="field-error" id="error-email" role="alert">
+                            {% if form.email.errors %}{{ form.email.errors.0 }}{% endif %}
+                        </p>
+                    </div>
+                </div>
+
+                <div class="form-field-group {% if form.subject.errors %}has-error{% endif %}">
+                    <label for="{{ form.subject.id_for_label }}" class="editorial-label">
+                        Subject <span class="req-star" aria-hidden="true">*</span>
+                    </label>
+                    {{ form.subject }}
+                    <p class="field-error" id="error-subject" role="alert">
+                        {% if form.subject.errors %}{{ form.subject.errors.0 }}{% endif %}
+                    </p>
+                </div>
+
+                <div class="form-field-group {% if form.message.errors %}has-error{% endif %}">
+                    <label for="{{ form.message.id_for_label }}" class="editorial-label">
+                        Message <span class="req-star" aria-hidden="true">*</span>
+                    </label>
+                    {{ form.message }}
+                    <p class="field-error" id="error-message" role="alert">
+                        {% if form.message.errors %}{{ form.message.errors.0 }}{% endif %}
+                    </p>
+                </div>
+
+                <div class="form-submit-row">
+                    <button type="submit" class="btn-editorial btn-primary btn-submit" id="contactSubmitBtn">
+                        <span class="btn-submit-label">Send Message</span>
+                        <svg class="btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <path d="M5 12h14M13 5l7 7-7 7"/>
+                        </svg>
+                    </button>
+                    <span class="form-security-note">Protected &amp; saved directly</span>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>

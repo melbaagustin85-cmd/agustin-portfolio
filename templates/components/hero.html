@@ -1,0 +1,105 @@
+{% load static %}
+<section id="home" class="hero-section section-anchor">
+    <!-- Subtle Geometric Chess Rank/File Architectural Watermark -->
+    <div class="hero-architectural-grid" aria-hidden="true">
+        <span class="grid-coord coord-tl">A8</span>
+        <span class="grid-coord coord-tr">H8</span>
+        <span class="grid-coord coord-bl">A1</span>
+        <span class="grid-coord coord-br">H1</span>
+    </div>
+
+    <div class="editorial-container hero-asymmetric-layout">
+        <!-- Left Column: Oversized Editorial Typography & CTAs -->
+        <div class="hero-editorial-copy" data-reveal="up">
+            <div class="hero-headline-tag">
+                <span class="pink-rule" aria-hidden="true"></span>
+                <p class="professional-headline">{{ owner.headline }}</p>
+            </div>
+
+            <h1 class="hero-display-title">
+                <span class="title-line">MELBA</span>
+                <span class="title-line title-line-offset">AGUSTIN<span class="pink-dot">.</span></span>
+            </h1>
+
+            <p class="hero-lead-intro">
+                {{ owner.hero_intro }}
+            </p>
+
+            <div class="hero-cta-group">
+                <a href="#portfolio" class="btn-editorial btn-primary">
+                    <span>Explore My Portfolio</span>
+                    <svg class="btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <path d="M5 12h14M13 5l7 7-7 7"/>
+                    </svg>
+                </a>
+                <a href="#contact" class="btn-editorial btn-secondary">
+                    <span>Get In Touch</span>
+                </a>
+            </div>
+
+            <!-- Minimalist Chess Notation Signature Strip -->
+            <div class="hero-meta-strip" aria-label="Editorial theme highlights">
+                <div class="meta-item">
+                    <span class="meta-label">IDENTITY</span>
+                    <span class="meta-val">Pink &amp; Monochrome</span>
+                </div>
+                <div class="meta-divider" aria-hidden="true"></div>
+                <div class="meta-item">
+                    <span class="meta-label">DISCIPLINE</span>
+                    <span class="meta-val">Strategic Thinking</span>
+                </div>
+                <div class="meta-divider" aria-hidden="true"></div>
+                <div class="meta-item">
+                    <span class="meta-label">MOTIF</span>
+                    <span class="meta-val">♛ Queen’s Gambit</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column: Prominent Personal Portrait & Chess-Inspired Decorative Element -->
+        <div class="hero-portrait-stage" data-reveal="scale">
+            <!-- Parallax Soft Pink & Jet Black Architectural Planes -->
+            <div class="portrait-backdrop-pink" data-parallax="0.06" aria-hidden="true"></div>
+            <div class="portrait-chess-lattice" data-parallax="-0.04" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span>
+            </div>
+
+            <figure class="portrait-editorial-frame">
+                <div class="portrait-image-wrap">
+                    <img
+                        src="{% static 'images/melba-portrait.jpg' %}"
+                        alt="Portrait of Melba Agustin — Student and Chess Enthusiast"
+                        class="hero-portrait-img"
+                        width="720"
+                        height="860"
+                        fetchpriority="high"
+                    >
+                </div>
+                <figcaption class="portrait-caption-bar">
+                    <span class="caption-index">PORTRAIT NO. 01</span>
+                    <span class="caption-sep" aria-hidden="true"></span>
+                    <span class="caption-name">Melba Agustin</span>
+                </figcaption>
+            </figure>
+
+            <!-- Interactive Chess-Inspired Sculptural Emblem -->
+            <div class="hero-chess-emblem" id="heroChessEmblem" tabindex="0" role="button" aria-label="Interactive chess queen motif — click to cycle opening notation">
+                <svg class="emblem-queen-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <circle cx="12" cy="18" r="3" fill="#FF4F91"/>
+                    <circle cx="25" cy="13" r="3" fill="#FF4F91"/>
+                    <circle cx="39" cy="13" r="3" fill="#FF4F91"/>
+                    <circle cx="52" cy="18" r="3" fill="#FF4F91"/>
+                    <path d="M16 46L12 22L24 31L32 16L40 31L52 22L48 46H16Z" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M14 51H50M17 55H47" stroke="#FF4F91" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <div class="emblem-text">
+                    <span class="emblem-kicker">OPENING MOVE</span>
+                    <strong class="emblem-move" id="emblemMoveText">1. d4 d5 2. c4</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

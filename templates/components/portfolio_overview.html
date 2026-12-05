@@ -1,0 +1,116 @@
+{% load static %}
+<section id="portfolio" class="portfolio-section section-anchor" aria-labelledby="portfolio-heading">
+    <div class="editorial-container">
+        <div class="portfolio-showcase-layout">
+            <!-- Left: Editorial Concept & Purpose -->
+            <div class="portfolio-narrative" data-reveal="up">
+                <span class="section-index">05 / PORTFOLIO OVERVIEW</span>
+                <h2 id="portfolio-heading" class="section-display-heading">
+                    Where <span class="italic-serif">Pink Aesthetics</span> Meet Strategic Design
+                </h2>
+
+                <blockquote class="portfolio-purpose-statement">
+                    “{{ owner.portfolio_overview }}”
+                </blockquote>
+
+                <p class="portfolio-context-copy">
+                    Designed as a bespoke digital edition rather than a conventional template, this portfolio weaves together clean Pure White space, crisp Jet Black typography, expressive Hot Pink accents, and tactile chess geometry to reflect Melba Agustin’s identity.
+                </p>
+
+                <div class="portfolio-architecture-specs">
+                    <div class="arch-spec">
+                        <span class="arch-label">TYPOGRAPHY</span>
+                        <span class="arch-val">Playfair Display &amp; Poppins</span>
+                    </div>
+                    <div class="arch-spec">
+                        <span class="arch-label">AESTHETIC</span>
+                        <span class="arch-val">Editorial Pink, Black &amp; White</span>
+                    </div>
+                    <div class="arch-spec">
+                        <span class="arch-label">ARCHITECTURE</span>
+                        <span class="arch-val">Django 5.0.4 · SQLite · Vanilla JS</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Interactive Visual Identity & Website Preview Frame -->
+            <div class="portfolio-preview-stage" data-reveal="scale">
+                <div class="editorial-browser-frame">
+                    <div class="browser-topbar">
+                        <div class="browser-dots" aria-hidden="true">
+                            <span class="dot-black"></span>
+                            <span class="dot-pink"></span>
+                            <span class="dot-soft"></span>
+                        </div>
+                        <span class="browser-title">MELBA AGUSTIN — VISUAL SYSTEM PREVIEW</span>
+                        <div class="preview-mode-switch" role="group" aria-label="Preview showcase tabs">
+                            <button type="button" class="preview-pill is-active" data-preview="composition">Composition</button>
+                            <button type="button" class="preview-pill" data-preview="palette">Palette &amp; Type</button>
+                        </div>
+                    </div>
+
+                    <!-- View 1: Miniature Editorial Spread Preview -->
+                    <div class="preview-pane is-active" id="preview-composition">
+                        <div class="mini-spread">
+                            <div class="mini-spread-text">
+                                <span class="mini-kicker">EDITION 01 · DIGITAL PORTFOLIO</span>
+                                <h3 class="mini-heading">Melba Agustin</h3>
+                                <p class="mini-desc">A responsive showcase uniting strategic chess motifs with modern feminine minimalism.</p>
+                                <div class="mini-chess-row" aria-hidden="true">
+                                    <span>♛</span><span>♞</span><span>♝</span><span>♜</span><span>♚</span>
+                                </div>
+                            </div>
+                            <div class="mini-spread-visual">
+                                <img
+                                    src="{% static 'images/melba-portrait.jpg' %}"
+                                    alt="Preview of Melba Agustin's editorial portrait composition"
+                                    loading="lazy"
+                                    width="300"
+                                    height="360"
+                                >
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- View 2: Interactive Color & Typography System -->
+                    <div class="preview-pane" id="preview-palette" hidden>
+                        <div class="system-specimen">
+                            <div class="swatch-strip" role="list" aria-label="Brand color palette">
+                                <div class="swatch-block swatch-hot-pink" role="listitem">
+                                    <span>Hot Pink</span>
+                                    <code>#FF4F91</code>
+                                </div>
+                                <div class="swatch-block swatch-soft-pink" role="listitem">
+                                    <span>Soft Pink</span>
+                                    <code>#FFD6E5</code>
+                                </div>
+                                <div class="swatch-block swatch-white" role="listitem">
+                                    <span>Pure White</span>
+                                    <code>#FFFFFF</code>
+                                </div>
+                                <div class="swatch-block swatch-gray" role="listitem">
+                                    <span>Light Gray</span>
+                                    <code>#F5F5F5</code>
+                                </div>
+                                <div class="swatch-block swatch-black" role="listitem">
+                                    <span>Jet Black</span>
+                                    <code>#171717</code>
+                                </div>
+                            </div>
+                            <div class="type-specimen-row">
+                                <div class="type-sample">
+                                    <span class="sample-label">HEADINGS · PLAYFAIR DISPLAY</span>
+                                    <p class="sample-serif">Aa Bb Cc — Strategy &amp; Poise</p>
+                                </div>
+                                <div class="type-sample">
+                                    <span class="sample-label">BODY · POPPINS</span>
+                                    <p class="sample-sans">Clean geometric clarity across every viewport.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
